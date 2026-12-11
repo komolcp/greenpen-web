@@ -1,0 +1,45 @@
+# เผยแพร่เว็บแอปขึ้น GitHub Pages
+# ทำงานเมื่อ merge/push เข้า main · หรือกดรันเองใน Actions
+# ตั้งค่าครั้งแรก: Settings → Pages → Source: GitHub Actions
+name: Web · GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'CLAUDE.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ใส่เลขเวอร์ชันให้ service worker (มือถือได้ไฟล์ใหม่ทุกครั้ง)
+        run: sed -i "s/gp-web-v1/gp-web-${GITHUB_SHA::7}/" sw.js
+
+      - name: รวมไฟล์เว็บ (ไม่รวม README / CLAUDE.md / .github)
+        run: |
+          mkdir _site
+          cp *.html *.js *.json *.svg *.png _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
