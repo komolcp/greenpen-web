@@ -3,5 +3,5 @@
 // ถ้าเว้นว่าง แอปจะถามตอนเปิดครั้งแรก แล้วจำไว้ในเครื่องนั้น
 window.APP_CONFIG = {
   SUPABASE_URL: 'https://jmkummbkiydmsmfnvomo.supabase.co',
-  SUPABASE_KEY: ''
+  SUPABASE_KEY: 'sb_publishable_LRKl8c2wv-VDA11htpcwnw_0a34aTlE'
 };
